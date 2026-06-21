@@ -19,6 +19,10 @@ const saveNotes = (notes)=>{
 
 // Function to add a new note
 export const addNote = (title, body) => {
+    if(body === undefined) {
+        body = "No content";
+    }
+    
     const notes = loadNotes();
     const duplicateNote = notes.some((note) => note.title === title);
     if(!duplicateNote) {
